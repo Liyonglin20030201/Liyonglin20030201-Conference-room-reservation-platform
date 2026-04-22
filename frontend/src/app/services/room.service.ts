@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Room } from '../models/models';
-
-const API_URL = 'http://localhost:8080/api/rooms/';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -13,22 +12,22 @@ export class RoomService {
   constructor(private http: HttpClient) { }
 
   getAllRooms(): Observable<Room[]> {
-    return this.http.get<Room[]>(API_URL);
+    return this.http.get<Room[]>(`${environment.apiBaseUrl}/rooms`);
   }
 
   getRoomById(id: number): Observable<Room> {
-    return this.http.get<Room>(`${API_URL}${id}`);
+    return this.http.get<Room>(`${environment.apiBaseUrl}/rooms/${id}`);
   }
 
   createRoom(room: Room): Observable<Room> {
-    return this.http.post<Room>(API_URL, room);
+    return this.http.post<Room>(`${environment.apiBaseUrl}/rooms`, room);
   }
 
   updateRoom(id: number, room: Room): Observable<Room> {
-    return this.http.put<Room>(`${API_URL}${id}`, room);
+    return this.http.put<Room>(`${environment.apiBaseUrl}/rooms/${id}`, room);
   }
 
   deleteRoom(id: number): Observable<void> {
-    return this.http.delete<void>(`${API_URL}${id}`);
+    return this.http.delete<void>(`${environment.apiBaseUrl}/rooms/${id}`);
   }
 }

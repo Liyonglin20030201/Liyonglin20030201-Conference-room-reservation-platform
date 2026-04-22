@@ -1,10 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Reservation, ReservationRequest } from '../models/models';
-
-const API_URL = 'http://localhost:8080/api/reservations/';
-const ADMIN_API_URL = 'http://localhost:8080/api/admin/';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -14,42 +12,42 @@ export class ReservationService {
   constructor(private http: HttpClient) { }
 
   getAllReservations(): Observable<Reservation[]> {
-    return this.http.get<Reservation[]>(API_URL);
+    return this.http.get<Reservation[]>(`${environment.apiBaseUrl}/reservations`);
   }
 
   getReservationById(id: number): Observable<Reservation> {
-    return this.http.get<Reservation>(`${API_URL}${id}`);
+    return this.http.get<Reservation>(`${environment.apiBaseUrl}/reservations/${id}`);
   }
 
   getReservationsByUserId(userId: number): Observable<Reservation[]> {
-    return this.http.get<Reservation[]>(`${API_URL}user/${userId}`);
+    return this.http.get<Reservation[]>(`${environment.apiBaseUrl}/reservations/user/${userId}`);
   }
 
   getReservationsByRoomId(roomId: number): Observable<Reservation[]> {
-    return this.http.get<Reservation[]>(`${API_URL}room/${roomId}`);
+    return this.http.get<Reservation[]>(`${environment.apiBaseUrl}/reservations/room/${roomId}`);
   }
 
   getReservationsByRoomAndDate(roomId: number, date: string): Observable<Reservation[]> {
-    return this.http.get<Reservation[]>(`${API_URL}room/${roomId}/date/${date}`);
+    return this.http.get<Reservation[]>(`${environment.apiBaseUrl}/reservations/room/${roomId}/date/${date}`);
   }
 
   createReservation(request: ReservationRequest): Observable<Reservation> {
-    return this.http.post<Reservation>(API_URL, request);
+    return this.http.post<Reservation>(`${environment.apiBaseUrl}/reservations`, request);
   }
 
   cancelReservation(id: number): Observable<any> {
-    return this.http.delete(`${API_URL}${id}`);
+    return this.http.delete(`${environment.apiBaseUrl}/reservations/${id}`);
   }
 
   getPendingReservations(): Observable<Reservation[]> {
-    return this.http.get<Reservation[]>(`${ADMIN_API_URL}reservations/pending`);
+    return this.http.get<Reservation[]>(`${environment.apiBaseUrl}/admin/reservations/pending`);
   }
 
   approveReservation(id: number): Observable<Reservation> {
-    return this.http.put<Reservation>(`${ADMIN_API_URL}reservations/${id}/approve`, {});
+    return this.http.put<Reservation>(`${environment.apiBaseUrl}/admin/reservations/${id}/approve`, {});
   }
 
   rejectReservation(id: number, reason: string): Observable<Reservation> {
-    return this.http.put<Reservation>(`${ADMIN_API_URL}reservations/${id}/reject`, { reason });
+    return this.http.put<Reservation>(`${environment.apiBaseUrl}/admin/reservations/${id}/reject`, { reason });
   }
 }

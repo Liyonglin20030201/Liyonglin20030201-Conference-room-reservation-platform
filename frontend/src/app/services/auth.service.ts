@@ -2,8 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, BehaviorSubject, map } from 'rxjs';
 import { LoginRequest, RegisterRequest, JwtResponse, User } from '../models/models';
-
-const API_URL = 'http://localhost:8080/api/auth/';
+import { environment } from '../../environments/environment';
 
 const httpOptions = {
   headers: new HttpHeaders({ 'Content-Type': 'application/json' })
@@ -29,7 +28,7 @@ export class AuthService {
   }
 
   login(loginRequest: LoginRequest): Observable<JwtResponse> {
-    return this.http.post<JwtResponse>(API_URL + 'login', loginRequest, httpOptions)
+    return this.http.post<JwtResponse>(`${environment.apiBaseUrl}/auth/login`, loginRequest, httpOptions)
       .pipe(
         map(response => {
           if (response && response.token) {
@@ -49,7 +48,7 @@ export class AuthService {
   }
 
   register(registerRequest: RegisterRequest): Observable<any> {
-    return this.http.post(API_URL + 'register', registerRequest, httpOptions);
+    return this.http.post(`${environment.apiBaseUrl}/auth/register`, registerRequest, httpOptions);
   }
 
   logout(): void {
